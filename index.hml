@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Molina Orosa - Actividad B2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .phone-container { max-width: 375px; height: 720px; margin: auto; border: 12px solid #222; border-radius: 40px; overflow: hidden; background: #ffffff; position: relative; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; }
+        .whatsapp-bg { background-color: #e5ddd5; background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); background-size: contain; }
+        .bubble { border-radius: 15px; padding: 12px; margin-bottom: 10px; max-width: 85%; font-size: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .header-hosp { background: linear-gradient(90deg, #005aab 0%, #0082ca 100%); }
+    </style>
+</head>
+<body class="bg-slate-900 p-4">
+
+<div class="phone-container shadow-2xl shadow-black">
+    
+    <!-- PANTALLA DE CONSULTA MÉDICA -->
+    <div id="pantalla-doctora" class="flex flex-col h-full">
+        <div class="header-hosp text-white p-5 text-center shadow-md">
+            <p class="text-[9px] uppercase tracking-[0.2em] opacity-90 mb-1">Servicio Canario de la Salud</p>
+            <h1 class="font-bold text-xs leading-tight">HOSPITAL DR. JOSÉ MOLINA OROSA</h1>
+        </div>
+        
+        <div class="p-6 text-center overflow-y-auto">
+            <div class="relative w-24 h-24 mx-auto mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/607/607414.png" class="rounded-full bg-blue-50 p-2 border-2 border-blue-200">
+                <div class="absolute bottom-1 right-1 w-5 h-5 bg-green-500 border-2 border-white rounded-full"></div>
+            </div>
+            
+            <h2 class="text-xl font-bold text-gray-800">Dra. Betancort Cabrera</h2>
+            <p class="text-[11px] text-blue-600 font-bold mb-4 uppercase">Consulta de Urgencias Online</p>
+
+            <div id="zona-interaccion" class="space-y-4">
+                <div class="text-left">
+                    <label class="text-[10px] font-black text-gray-400 ml-1">1. ¿DESDE CUÁNDO TIENE SÍNTOMAS?</label>
+                    <input id="input-tiempo" type="text" class="w-full p-2 border border-gray-300 rounded-lg text-sm mb-2" placeholder="Ej: Desde hace tres días / Desde el lunes...">
+                    
+                    <label class="text-[10px] font-black text-gray-400 ml-1">2. DESCRIBA SUS SÍNTOMAS</label>
+                    <textarea id="input-sintomas" class="w-full p-3 border border-gray-300 rounded-xl mt-1 text-sm h-24 bg-gray-50" placeholder="Ej: Me duele la garganta y tengo tos..."></textarea>
+                </div>
+                
+                <button onclick="procesarSintomas()" class="bg-blue-600 text-white p-4 rounded-xl w-full font-bold shadow-lg active:scale-95 transition-all">ENVIAR A DIAGNÓSTICO</button>
+            </div>
+
+            <div id="receta" class="hidden mt-6 p-4 bg-yellow-50 border-l-4 border-yellow-500 rounded text-left animate-pulse">
+                <p class="text-[10px] font-bold text-yellow-800 uppercase italic">Prescripción Oficial:</p>
+                <p id="texto-receta" class="text-gray-800 text-sm mt-2 leading-relaxed font-medium"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PANTALLA WHATSAPP -->
+    <div id="pantalla-whatsapp" class="hidden h-full flex flex-col">
+        <div class="bg-[#075e54] text-white p-4 flex items-center gap-3">
+            <div class="w-9 h-9 bg-pink-200 rounded-full flex items-center justify-center text-xl">👩‍🦱</div>
+            <div class="flex-grow">
+                <div class="font-bold text-sm">Mamá ❤️</div>
+                <div id="estado-mama" class="text-[10px] opacity-80">en línea</div>
+            </div>
+        </div>
+        
+        <div class="whatsapp-bg flex-grow p-4 overflow-y-auto flex flex-col" id="chat-box">
+            <div class="bubble bg-white text-gray-800 self-start">
+                Hijo/a, ¿qué te ha dicho la Dra. Betancort? ¿Desde cuándo le has dicho que estás mal? Cuéntamelo todo, ¿qué te ha mandado tomar?
+            </div>
+        </div>
+
+        <div id="error-chat" class="hidden p-2 bg-red-500 text-white text-[10px] text-center font-bold">
+            ⚠️ Mamá no te entiende. Usa Estilo Indirecto y menciona el síntoma y la medicina.
+        </div>
+
+        <div class="p-3 bg-gray-100 flex gap-2 border-t">
+            <input id="input-chat" type="text" class="flex-grow p-3 rounded-full border outline-none text-sm" placeholder="La doctora me ha dicho que...">
+            <button onclick="validarMensaje()" class="bg-[#128c7e] text-white p-3 rounded-full w-12 h-12 flex items-center justify-center">➤</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA FINAL -->
+    <div id="pantalla-final" class="hidden h-full flex flex-col items-center justify-center p-10 text-center bg-white">
+        <div class="text-6xl mb-6">🏥</div>
+        <h2 class="text-2xl font-bold text-green-600">¡Misión Cumplida!</h2>
+        <p class="mt-4 text-gray-600 text-sm">Has informado correctamente a tu familia usando estructuras de <strong>B2: Estilo Indirecto + Subjuntivo</strong>.</p>
+        <button onclick="location.reload()" class="mt-10 bg-slate-800 text-white px-6 py-2 rounded-lg text-sm">Repetir actividad</button>
+    </div>
+
+</div>
+
+<script>
+    let medicinaAsignada = "";
+    let sintomaDetectado = "";
+
+    function hablar(texto) {
+        const mensaje = new SpeechSynthesisUtterance(texto);
+        mensaje.lang = 'es-ES';
+        window.speechSynthesis.speak(mensaje);
+    }
+
+    function procesarSintomas() {
+        const tiempo = document.getElementById('input-tiempo').value.toLowerCase();
+        const texto = document.getElementById('input-sintomas').value.toLowerCase();
+        
+        if (tiempo.length < 5 || texto.length < 10) {
+            alert("Por favor, completa ambos campos detalladamente para la doctora.");
+            return;
+        }
+
+        let diagnostico = "";
+        
+        if (texto.includes("garganta") || texto.includes("tos")) {
+            sintomaDetectado = "la garganta";
+            medicinaAsignada = "antibiótico";
+            diagnostico = "Parece una faringitis. Le receto que <strong>tome</strong> un <strong>antibiótico</strong> y le sugiero que <strong>descanse</strong>.";
+        } else if (texto.includes("estómago") || texto.includes("tripa")) {
+            sintomaDetectado = "el estómago";
+            medicinaAsignada = "suero";
+            diagnostico = "Es una gastroenteritis. Le pido que <strong>beba</strong> mucho <strong>suero</strong> y no coma nada sólido.";
+        } else {
+            sintomaDetectado = "malestar";
+            medicinaAsignada = "paracetamol";
+            diagnostico = "Es un virus leve. Le aconsejo que <strong>tome</strong> <strong>paracetamol</strong> cada 8 horas.";
+        }
+
+        document.getElementById('texto-receta').innerHTML = diagnostico;
+        document.getElementById('receta').classList.remove('hidden');
+        hablar(diagnostico.replace(/<[^>]*>?/gm, ''));
+
+        setTimeout(() => {
+            if(confirm("Consulta terminada. ¿Quieres avisar a tu madre por WhatsApp?")) {
+                document.getElementById('pantalla-doctora').classList.add('hidden');
+                document.getElementById('pantalla-whatsapp').classList.remove('hidden');
+            }
+        }, 4000);
+    }
+
+    function validarMensaje() {
+        const msg = document.getElementById('input-chat').value.toLowerCase();
+        const expIndirecta = ["dicho que", "recetado que", "pedido que", "aconsejado que", "sugerido que"];
+        
+        const tieneIndirecta = expIndirecta.some(clave => msg.includes(clave));
+        const tieneSintoma = msg.includes(sintomaDetectado.split(' ').pop()); // busca la palabra clave del síntoma
+        const tieneMedicina = msg.includes(medicinaAsignada);
+
+        if (tieneIndirecta && tieneSintoma && tieneMedicina) {
+            document.getElementById('pantalla-whatsapp').classList.add('hidden');
+            document.getElementById('pantalla-final').classList.remove('hidden');
+        } else {
+            document.getElementById('error-chat').classList.remove('hidden');
+            document.getElementById('estado-mama').innerText = "esperando respuesta correcta...";
+            hablar("Recuerda decirle a tu madre qué te duele, qué medicina te han dado y usa 'La doctora me ha dicho que...'");
+        }
+    }
+</script>
+</body>
+</html>
